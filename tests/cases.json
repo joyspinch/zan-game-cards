@@ -1,0 +1,12 @@
+{
+  "cards_combo": {
+    "arc": true,
+    "out": "tests/conformance/cards_combo.out",
+    "src": "tests/conformance/cards_combo.zan"
+  },
+  "game_cards": {
+    "arc": true,
+    "out": "tests/conformance/game_cards.out",
+    "src": "tests/conformance/game_cards.zan"
+  }
+}
