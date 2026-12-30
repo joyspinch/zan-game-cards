@@ -16,12 +16,12 @@ public class CardZone {
     }
 
     // 将卡追加到区域末尾：null 卡被忽略。
-    public void Add(CardInstance card) {
+    public void Add(CardInstance? card) {
         if (card != null) { this.cards.Add(card); }
     }
 
     // 移除并返回指定索引的卡：索引越界返回 null 且不改动区域。
-    public CardInstance TakeAt(int index) {
+    public CardInstance? TakeAt(int index) {
         if (index < 0 || index >= this.cards.Count) { return null; }
         CardInstance card = this.cards[index];
         this.cards.RemoveAt(index);
@@ -29,7 +29,7 @@ public class CardZone {
     }
 
     // 移除并返回最后一张卡：区域为空时返回 null。
-    public CardInstance TakeLast() {
+    public CardInstance? TakeLast() {
         return this.TakeAt(this.cards.Count - 1);
     }
 

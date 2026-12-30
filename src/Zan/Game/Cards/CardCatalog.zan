@@ -14,8 +14,8 @@ public class CardCatalog {
     }
 
     // 添加或覆盖卡牌定义：id 已存在时替换旧定义，否则追加；返回自身支持链式调用。
-    public CardCatalog Add(CardDefinition card) {
-        int index = this.IndexOf(card.Id());
+    public CardCatalog Add(CardDefinition? card) {
+        int index = this.IndexOf(card!.Id());
         if (index >= 0) {
             this.cards[index] = card;
         } else {
@@ -33,7 +33,7 @@ public class CardCatalog {
     }
 
     // 按 id 查找定义：未找到返回 null。
-    public CardDefinition Find(string id) {
+    public CardDefinition? Find(string id) {
         int index = this.IndexOf(id);
         if (index < 0) { return null; }
         return this.cards[index];

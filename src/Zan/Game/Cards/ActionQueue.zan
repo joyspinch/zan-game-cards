@@ -11,7 +11,7 @@ public class ActionQueue {
     public int count;
     public int capacity;
 
-    public GameAction currentAction;
+    public GameAction? currentAction;
     public double currentTimer;
     public bool isPlaying;
 
@@ -52,7 +52,7 @@ public class ActionQueue {
                 queue[head] = null;
                 head = (head + 1) % capacity;
                 count = count - 1;
-                currentTimer = currentAction.Duration;
+                currentTimer = currentAction!.Duration;
                 isPlaying = true;
                 if (onActionStart != null) {
                     onActionStart(currentAction);

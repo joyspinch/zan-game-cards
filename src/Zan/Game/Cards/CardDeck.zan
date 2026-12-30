@@ -25,7 +25,7 @@ public class CardDeck {
     }
 
     // 向抽牌堆添加一张卡并返回其实例：definition 为 null 返回 null 不产生实例；实例 id 自动递增分配。
-    public CardInstance Add(CardDefinition definition) {
+    public CardInstance? Add(CardDefinition definition) {
         if (definition == null) { return null; }
         CardInstance card =
             new CardInstance(this.nextInstanceId, definition);
@@ -44,10 +44,10 @@ public class CardDeck {
     }
 
     // 抽一张牌到手牌：抽牌堆为空时先回收弃牌堆；仍无牌可抽返回 null（不消耗堆中其他状态）。
-    public CardInstance DrawOne() {
+    public CardInstance? DrawOne() {
         if (this.draw.Count() == 0) { this.RecycleDiscard(); }
         if (this.draw.Count() == 0) { return null; }
-        CardInstance card = this.draw.TakeLast();
+        CardInstance? card = this.draw.TakeLast();
         this.hand.Add(card);
         return card;
     }
@@ -63,15 +63,15 @@ public class CardDeck {
     }
 
     // 弃掉手牌指定索引的牌：成功返回该卡并移入弃牌堆；索引越界返回 null。
-    public CardInstance DiscardFromHand(int index) {
-        CardInstance card = this.hand.TakeAt(index);
+    public CardInstance? DiscardFromHand(int index) {
+        CardInstance? card = this.hand.TakeAt(index);
         if (card != null) { this.discard.Add(card); }
         return card;
     }
 
     // 消耗掉手牌指定索引的牌：成功返回该卡并移入消耗堆（本局不再循环）；索引越界返回 null。
-    public CardInstance ExhaustFromHand(int index) {
-        CardInstance card = this.hand.TakeAt(index);
+    public CardInstance? ExhaustFromHand(int index) {
+        CardInstance? card = this.hand.TakeAt(index);
         if (card != null) { this.exhaust.Add(card); }
         return card;
     }
@@ -96,7 +96,7 @@ public class CardDeck {
         while (idx >= 0) {
             CardInstance card = this.hand.At(idx);
             if (!card.Retained()) {
-                this.discard.Add(this.hand.TakeAt(idx));
+                this.discard.Add(this.hand.TakeAt!(idx));
             }
             idx = idx - 1;
         }

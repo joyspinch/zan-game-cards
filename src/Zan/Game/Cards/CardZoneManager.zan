@@ -30,7 +30,7 @@ public class CardZoneManager {
         }
     }
 
-    public BoardSlot GetPlayerSlot(int index) {
+    public BoardSlot? GetPlayerSlot(int index) {
         if (index >= 0 && index < slotCapacity) { return playerSlots[index]; }
         return null;
     }

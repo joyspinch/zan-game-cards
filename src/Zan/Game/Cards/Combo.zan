@@ -19,7 +19,7 @@ public class Combo {
     public List<int> ranks;
 
     // 构造牌型实例。ranks 为空时按空表处理。
-    public Combo(int type, int key, int length, List<int> ranks) {
+    public Combo(int type, int key, int length, List<int>? ranks) {
         this.type = type;
         this.key = key;
         this.length = length;

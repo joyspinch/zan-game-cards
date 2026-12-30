@@ -26,7 +26,7 @@ public class ComboRules {
         if (ranks == null || rules == null) { return Combo.None(); }
         int n = ranks.Count;
         if (n == 0) { return Combo.None(); }
-        int[] cnt = ComboRules.Counts(ranks, rules.RankCount());
+        int[]? cnt = ComboRules.Counts(ranks, rules.RankCount());
         if (cnt == null) { return Combo.None(); }
 
         // 单张
@@ -136,7 +136,7 @@ public class ComboRules {
         List<Combo> res = new List<Combo>();
         if (hand == null || rules == null) { return res; }
         if (table != null && !table.IsNone() && table.Type() == ComboType.Rocket()) { return res; }
-        int[] cnt = ComboRules.Counts(hand, rules.RankCount());
+        int[]? cnt = ComboRules.Counts(hand, rules.RankCount());
         if (cnt == null) { return res; }
 
         int rc = rules.RankCount();
@@ -242,7 +242,7 @@ public class ComboRules {
     }
 
     // 统计各点数张数；点数越界返回 null（非法手牌）。
-    public static int[] Counts(List<int> ranks, int rankCount) {
+    public static int[]? Counts(List<int> ranks, int rankCount) {
         int[] cnt = new int[rankCount];
         for (int i = 0; i < ranks.Count; i = i + 1) {
             int v = ranks[i];
