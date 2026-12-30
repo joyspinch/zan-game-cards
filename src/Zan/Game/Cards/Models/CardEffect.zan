@@ -1,5 +1,3 @@
-using System;
-using Zan.Game.Foundation;
 
 namespace Zan.Game.Cards;
 
